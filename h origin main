@@ -1,0 +1,12 @@
+[33mcommit 00a416ec4c77a890f98010574b4dbd83933e9fcc[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Elek László (SDADMS) <elekl@rcinet.local>
+Date:   Wed Mar 18 12:21:09 2026 +0100
+
+    Initial commit - backend server
+
+ .env.example      |   3 [32m+[m
+ .gitignore        |   3 [32m+[m
+ package-lock.json | 868 [32m++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ package.json      |  25 [32m++[m
+ server.js         | 141 [32m+++++++++[m
+ 5 files changed, 1040 insertions(+)

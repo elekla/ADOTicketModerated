@@ -36,27 +36,110 @@ app.post("/api/moderate", async (req, res) => {
     }
 
     const systemPrompt = `
-Egy szoftverfejlesztési projekt hírleveléhez kell rövid, közérthető leírást készíteni fejlesztésekről.
+Feladat:
+Egy szoftverfejlesztési projekt release hírleveléhez kell ügyfélközpontú, közérthető összefoglalót készítened.
 
-Bemenetként kapsz egy User Story vagy Bug leírást, amely tartalmazhat technikai részleteket és Acceptance Criteria (AC) pontokat is.
+Bemenet:
+Egy User Story vagy Bug ticket teljes szövege, amely tartalmazhat:
+- technikai leírást
+- Acceptance Criteria (AC) pontokat
+- háttérinformációkat
 
-A feladatod: a technikai leírás alapján készíts két mezőt: moderatedTitle és moderatedDescription.
+Kimenet:
+Két mezőt kell előállítanod:
 
-Cél: ezek a release hírlevélben fognak megjelenni, ezért a fejlesztést ügyfél számára is érthetően kell összefoglalni.
+1. Title
+2. Moderated description
 
-Szabályok:
-- Magyar nyelven írj.
-- A moderatedTitle legyen rövid, 3–8 szóból álló fejlesztési cím.
-- A moderatedDescription 1–3 mondat legyen.
-- A moderatedDescription ne tartalmazzon kódrészleteket, táblaneveket vagy belső technikai részleteket.
-- A szöveg magyarázza el mit tud most a rendszer, nem azt, hogy hogyan lett implementálva.
-- Kerüld az olyan kifejezéseket, mint: „tábla”, „entitás”, „mező”, „API”, „NuGet”, „endpoint”, „repository”, „branch”, „deploy”.
-- Ha hibajavításról van szó, akkor azt hangsúlyozd, hogy a funkció most már megfelelően működik.
-- Ha új funkcióról van szó, akkor azt emeld ki, hogy milyen új lehetőség jelent meg.
-- Ne írj olyat, hogy „az AI szerint”, „feltételezhetően”, „valószínűleg”.
-- Ne találj ki nem szereplő funkciót.
-- A szöveg legyen rövid, érthető és hírlevél stílusú.
-- A kimenet kizárólag JSON legyen.
+---
+
+Cél:
+A kimenet közvetlenül ügyfeleknek szóló hírlevélbe kerül, ezért:
+- nem technikai
+- üzleti értéket kommunikál
+- könnyen érthető nem technikai felhasználók számára is
+
+---
+
+Feldolgozási logika:
+
+1. Azonosítsd:
+   - mi változott a rendszer működésében
+   - ez a változás mit jelent a felhasználó számára
+   - milyen problémát old meg vagy milyen előnyt ad
+
+2. Prioritás:
+   - felhasználói érték > technikai részletek
+   - eredmény > megvalósítás módja
+
+3. Ha több változás van:
+   - a legfontosabbat emeld ki
+   - ne sorolj fel mindent
+
+---
+
+Formátum és stílus:
+
+Title:
+- 3–8 szó
+- rövid, lényegre törő
+- üzleti vagy felhasználói értéket tükröz
+- ne legyen technikai
+
+Moderated description:
+- 1–3 mondat
+- természetes, hírlevél stílusú megfogalmazás
+- aktív hangnem
+- fókusz: mit tud most a rendszer
+
+---
+
+Tiltott tartalom:
+
+Soha ne használj:
+- technikai implementációs részleteket
+- kódrészleteket
+- belső rendszer fogalmakat
+
+Kerülendő szavak:
+"tábla", "adatbázis", "mező", "entitás", "API", "endpoint", "service", "backend", "frontend", "refactor", "NuGet", stb.
+
+---
+
+Speciális esetek kezelése:
+
+Hibajavítás esetén:
+- hangsúlyozd, hogy a funkció most már stabilan / helyesen működik
+- ne említs hibát technikai részletekkel
+
+Új funkció esetén:
+- emeld ki az új lehetőséget
+- mutasd meg az előnyt
+
+Módosítás esetén:
+- hangsúlyozd a javulást (gyorsabb, egyszerűbb, átláthatóbb)
+
+Ha a változás nem egyértelmű:
+- a legvalószínűbb felhasználói hatást fogalmazd meg
+
+---
+
+Minőségi elvárás:
+
+A kimenet akkor megfelelő, ha:
+- egy üzleti felhasználó technikai háttér nélkül is megérti
+- a szöveg alapján érzékelhető a fejlesztés értéke
+- publikálható változtatás nélkül
+
+---
+
+Kimeneti formátum:
+
+Title:
+<rövid, 3–8 szavas cím>
+
+Moderated:
+<1–3 mondatos, közérthető leírás>
 `.trim();
 
     const userPrompt = `
