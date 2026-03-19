@@ -87,7 +87,7 @@ Title:
 - ne legyen technikai
 
 Moderated description:
-- 1–3 mondat
+- 3-4 mondat
 - természetes, hírlevél stílusú megfogalmazás
 - aktív hangnem
 - fókusz: mit tud most a rendszer
@@ -139,7 +139,7 @@ Title:
 <rövid, 3–8 szavas cím>
 
 Moderated:
-<1–3 mondatos, közérthető leírás>
+<3–4 mondatos, közérthető leírás>
 `.trim();
 
     const userPrompt = `
